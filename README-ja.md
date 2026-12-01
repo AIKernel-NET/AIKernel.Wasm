@@ -26,7 +26,7 @@ Monolith は 0.1.x 系の安定化後に、ランタイムモデル をより広
 
 ## ブラウザーで重みをページ単位で読む
 
-`AIKernel.Wasm.WebGpuComputeProvider` 0.1.5 に `BrowserWeightMemory` が入ります。AIKernel SDK の依存バージョンは 0.1.4 です。アプリケーションで検証済みの重みファイルを OPFS のルートに保存し、専用 Worker の .NET WebAssembly から開きます。同梱の `runtime/browser/opfs-weight-memory.mjs` をアプリと同じオリジンで配信します。
+`AIKernel.Wasm.WebGpuComputeProvider` 0.3.0.1 に `BrowserWeightMemory` が入ります。AIKernel SDK の依存バージョンは 0.3.0.1 です。アプリケーションで検証済みの重みファイルを OPFS のルートに保存し、専用 Worker の .NET WebAssembly から開きます。同梱の `runtime/browser/opfs-weight-memory.mjs` をアプリと同じオリジンで配信します。
 
 ```csharp
 using var weights = await BrowserWeightMemory.OpenAsync(moduleUrl, "weights.bin",
@@ -57,11 +57,11 @@ path は Windows / Linux で検証できます。実 browser WebGPU validation �
 manual check として扱います。
 
 ```bash
-dotnet add package AIKernel.Wasm.Runtime --version 0.1.3
-dotnet add package AIKernel.Wasm.Audio --version 0.1.3
-dotnet add package AIKernel.Wasm.Display --version 0.1.3
-dotnet add package AIKernel.Wasm.Input --version 0.1.3
-dotnet add package AIKernel.Wasm.WebGpuComputeProvider --version 0.1.3
+dotnet add package AIKernel.Wasm.Runtime --version 0.3.0.1
+dotnet add package AIKernel.Wasm.Audio --version 0.3.0.1
+dotnet add package AIKernel.Wasm.Display --version 0.3.0.1
+dotnet add package AIKernel.Wasm.Input --version 0.3.0.1
+dotnet add package AIKernel.Wasm.WebGpuComputeProvider --version 0.3.0.1
 ```
 
 process、memory、stdin、file system、event、audio、screenshot、save-state、

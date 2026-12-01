@@ -25,7 +25,7 @@ line stabilizes.
 
 ## Browser weight paging
 
-`AIKernel.Wasm.WebGpuComputeProvider` 0.1.5 includes `BrowserWeightMemory` and depends on the AIKernel 0.1.4 SDK. Save a verified immutable weight file at the origin's OPFS root and open it from .NET WebAssembly in a dedicated worker. Serve the packaged `runtime/browser/opfs-weight-memory.mjs` asset at the application's origin.
+`AIKernel.Wasm.WebGpuComputeProvider` 0.3.0.1 includes `BrowserWeightMemory` and depends on the AIKernel 0.3.0.1 SDK. Save a verified immutable weight file at the origin's OPFS root and open it from .NET WebAssembly in a dedicated worker. Serve the packaged `runtime/browser/opfs-weight-memory.mjs` asset at the application's origin.
 
 ```csharp
 using var weights = await BrowserWeightMemory.OpenAsync(moduleUrl, "weights.bin",
@@ -59,11 +59,11 @@ paths work on Windows and Linux; real browser WebGPU validation remains a
 separate manual check.
 
 ```bash
-dotnet add package AIKernel.Wasm.Runtime --version 0.1.3
-dotnet add package AIKernel.Wasm.Audio --version 0.1.3
-dotnet add package AIKernel.Wasm.Display --version 0.1.3
-dotnet add package AIKernel.Wasm.Input --version 0.1.3
-dotnet add package AIKernel.Wasm.WebGpuComputeProvider --version 0.1.3
+dotnet add package AIKernel.Wasm.Runtime --version 0.3.0.1
+dotnet add package AIKernel.Wasm.Audio --version 0.3.0.1
+dotnet add package AIKernel.Wasm.Display --version 0.3.0.1
+dotnet add package AIKernel.Wasm.Input --version 0.3.0.1
+dotnet add package AIKernel.Wasm.WebGpuComputeProvider --version 0.3.0.1
 ```
 
 Use `AIKernel.Wasm.Runtime` for process, memory, stdin, file system, event,

@@ -2,7 +2,6 @@
   <PropertyGroup>
     <Title>AIKernel.Wasm.WebGpuComputeProvider</Title>
     <PackageId>AIKernel.Wasm.WebGpuComputeProvider</PackageId>
-    <PackageVersion Condition="'$(UseLocalPackageVersion)' != 'true'">0.1.5</PackageVersion>
     <Version>$(PackageVersion)</Version>
     <InformationalVersion>$(PackageVersion)</InformationalVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -17,7 +16,7 @@ JA: deterministic CPU fallback を備えた WebGPU compute 向け AIKernel.NET �
     <PackageReference Include="AIKernel.Abstractions" Version="$(AIKernelPackageVersion)" />
     <PackageReference Include="AIKernel.Dtos" Version="$(AIKernelPackageVersion)" />
     <PackageReference Include="AIKernel.Enums" Version="$(AIKernelPackageVersion)" />
-    <PackageReference Include="AIKernel.Providers.Standard" Version="$(AIKernelProvidersPackageVersion)" />
+    <PackageReference Include="AIKernel.Providers.Standard" Version="[$(AIKernelProvidersPackageVersion)]" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.8" />
   </ItemGroup>
 
