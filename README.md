@@ -1,5 +1,7 @@
 # AIKernel.Wasm
 
+The published runtime, audio, display, input, and WebGPU compute packages are `0.3.0.1`.
+
 [日本語 README](README-ja.md)
 
 AIKernel.Wasm isolates browser/WebAssembly runtime services and WebGPU
@@ -45,12 +47,7 @@ Build the smoke test with `dotnet build tests/browser/WeightMemorySmoke -c Relea
 - `AIKernel.Wasm.Input`
 - `AIKernel.Wasm.WebGpuComputeProvider`
 
-AIKernel.Wasm 0.1.3 is the canonical GPU integration line for the AIKernel.Wasm
-runtime family. It follows the same development policy as AIKernel.Core,
-AIKernel.Control, and AIKernel.Providers 0.1.3. The line publishes NuGet
-packages and synchronized Python wrappers, uses `0.1.3-dev{build-number}` for
-local development packages, and keeps the Python wrapper as a synchronized
-metadata/discovery surface rather than a separate PyPI runtime implementation.
+The current NuGet series is 0.3.0.1. The aikernel-wasm Python wrapper has its own package version.
 
 ## Quick Start
 

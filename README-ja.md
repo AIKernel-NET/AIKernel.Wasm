@@ -1,5 +1,7 @@
 # AIKernel.Wasm
 
+公開済みのRuntime、Audio、Display、Input、WebGPU Computeは `0.3.0.1` です。
+
 プロセスと線形メモリの管理には `AIKernel.Wasm.Runtime.Abstractions.IWasmProcessRuntime` を使います。バイトコードの実行要求を受ける `AIKernel.Abstractions.Runtime.IWasmRuntime` は、組み込む実行エンジンが実装する契約です。
 
 [English README](README.md)
@@ -46,9 +48,7 @@ weights.UploadPage(pageIndex, device, uploadBuffer);
 - `AIKernel.Wasm.Input`
 - `AIKernel.Wasm.WebGpuComputeProvider`
 
-AIKernel.Wasm 0.1.3 は AIKernel.Wasm runtime family の canonical GPU integration line です。AIKernel.Core / AIKernel.Control /
-AIKernel.Providers 0.1.3 と同じ開発方針に従います。この line は NuGet package と同期 Python wrapper を公開し、local development package には `0.1.3-dev{build-number}` を使います。
-Python wrapper は独立した runtime 実装ではなく、metadata / discovery surface として同期します。
+NuGet の現行系列は 0.3.0.1 です。PyPI の aikernel-wasm は独立した版管理です。
 
 ## クイックスタート
 
