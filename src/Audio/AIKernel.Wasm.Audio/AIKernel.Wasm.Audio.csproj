@@ -8,8 +8,8 @@ JA: runtime audio buffer と WebAudio boundary contract を提供する AIKernel
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AIKernel.Dtos" Version="$(AIKernelPackageVersion)" />
-    <PackageReference Include="AIKernel.Enums" Version="$(AIKernelPackageVersion)" />
+    <PackageReference Include="AIKernel.Dtos" Version="[0.4.0]" />
+    <PackageReference Include="AIKernel.Enums" Version="[0.4.0]" />
   </ItemGroup>
 
   <ItemGroup>

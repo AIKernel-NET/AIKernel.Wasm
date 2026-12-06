@@ -18,6 +18,28 @@ using AIKernel.Wasm.Spatial;
 /// </summary>
 public sealed class WasmModelPerceptionSpatialHudTests
 {
+    [Theory]
+    [InlineData(0, "duplicate-index", 0)]
+    [InlineData(2, "skipped-index", 0)]
+    [InlineData(1, "first", 0)]
+    [InlineData(1, "", 0)]
+    [InlineData(1, "negative-length", -1)]
+    public async Task ModelRejectsAmbiguousBindingsBeforeDispatch(int index, string name, int length)
+    {
+        var request = new WebGpuResidentModelExecutionRequest
+        {
+            KernelSource = "not dispatched",
+            Bindings =
+            [
+                new() { Binding = 0, Name = "first", ReadBack = true },
+                new() { Binding = index, Name = name, ByteLength = length, ReadBack = true }
+            ]
+        };
+        var result = await new WebGpuResidentModelProvider().ExecuteModelAsync(request, TestContext.Current.CancellationToken);
+        Assert.False(result.Value!.Succeeded);
+        Assert.Equal("WASM_MODEL_BINDING_INVALID", result.Value.ErrorCode);
+    }
+
     /// <summary>
     /// [EN] Verifies descriptor-driven model execution returns a structured failure when no kernel is supplied.
     /// [JA] kernel が供給されない場合に descriptor-driven model execution が structured failure を返すことを検証します。

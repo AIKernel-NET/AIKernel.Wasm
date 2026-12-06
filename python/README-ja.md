@@ -55,3 +55,5 @@ v0.1.3 package では generated managed API catalog を公開します。
 安定版 `0.1.3` のビルド前は、安定版の依存グラフから DLL を差し替え、
 wheel をインストールして再検証してください。[リリースノート](../RELEASE_NOTES-ja.md)
 も参照してください。
+
+Git からの初回ビルドでは、NuGet.org から管理 DLL を取得して SHA-256 を照合します。このディレクトリで直接テストを実行する場合は、先に `python restore_managed.py` を実行してください。公開済み wheel とソース配布には DLL が同梱されています。

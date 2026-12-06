@@ -8,10 +8,10 @@ JA: browser / WebAssembly の process、memory、stdin、file system、event、a
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="AIKernel.Common" Version="[$(AIKernelCorePackageVersion)]" />
-    <PackageReference Include="AIKernel.Abstractions" Version="$(AIKernelPackageVersion)" />
-    <PackageReference Include="AIKernel.Dtos" Version="$(AIKernelPackageVersion)" />
-    <PackageReference Include="AIKernel.Enums" Version="$(AIKernelPackageVersion)" />
+    <PackageReference Include="AIKernel.Common" Version="[0.4.0]" />
+    <PackageReference Include="AIKernel.Abstractions" Version="[0.4.0]" />
+    <PackageReference Include="AIKernel.Dtos" Version="[0.4.0]" />
+    <PackageReference Include="AIKernel.Enums" Version="[0.4.0]" />
   </ItemGroup>
 
   <ItemGroup>

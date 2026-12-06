@@ -1,0 +1,68 @@
+{
+  "module": "aikernel_wasm",
+  "assemblies": [
+    {
+      "package": "aikernel.abstractions",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Abstractions.dll",
+      "packageSha256": "6cb5f9337b18a7cd54bfdba3210f62ba68889f4f421cdc2785f3af6ee02dba93",
+      "sha256": "3ae873024d38558bc0752a269b13f32f4efd92aa4fa852a3b3b1a159d933469e"
+    },
+    {
+      "package": "aikernel.common",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Common.dll",
+      "packageSha256": "113b9e768985e3f3774505dbf2fbc54a58047d28a05935c13a5aebdd9e32a278",
+      "sha256": "9d4f57b03ae67ee579e2af6083d2a919e574fa18f5abf66356653e9900b1ca22"
+    },
+    {
+      "package": "aikernel.core",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Core.dll",
+      "packageSha256": "b7b9c28297e1fe328f22b5f441c285889a606e14b6eb6f0a294c58824552dc9b",
+      "sha256": "d2cf7f718c8ef6aed576ea4651db9fcedb72389a8542b40425e97067d7087c89"
+    },
+    {
+      "package": "aikernel.dtos",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Dtos.dll",
+      "packageSha256": "d566f533fc83be2c5242f4913372e4219206995132360eee8bfa7dd170d41c95",
+      "sha256": "4e96a87db0f451f076874c90586d39ff28b378a1288e21664939d4fe5414d7b4"
+    },
+    {
+      "package": "aikernel.enums",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Enums.dll",
+      "packageSha256": "24946e905f1d552e4e8a5eef4684c0db5b0de2198c787a973fde6afe4d2acbe6",
+      "sha256": "e16423b0e939a2de05dbc01ae69c734ae3ec7725add3975c410700bd6949e5c2"
+    },
+    {
+      "package": "aikernel.kernel",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Kernel.dll",
+      "packageSha256": "f6c44cc01ea15c05de6fdca03fea26ae3a92366d9a20aa511f01c468fbbf3f1a",
+      "sha256": "06edf51451eb6f7e59c7363eeadb063a16bd663f63bc738b2ebe049346f34dc0"
+    },
+    {
+      "package": "aikernel.providers.standard",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Providers.Standard.dll",
+      "packageSha256": "80efaaf3be20c4468a22e2e1f51476d49e9c9bc1f74efd248f58332738709004",
+      "sha256": "1f75eb5659dc89cfc1475ec3dc62cdcb13e4d51a0286aaf54501f7674b3fa4f4"
+    },
+    {
+      "package": "aikernel.wasm.runtime",
+      "version": "0.4.0",
+      "member": "lib/net11.0/AIKernel.Wasm.Runtime.dll",
+      "packageSha256": "b7cd1a4a138fb66db06abd9d5852bc8833361c961ed1ac44e3dd2ab13b32c21e",
+      "sha256": "32e9de43b05bf0ed1fe075b6f4f5c991e6997f694dd55e3b2f3dc8021848292b"
+    },
+    {
+      "package": "aikernel.wasm.webgpucomputeprovider",
+      "version": "0.4.0",
+      "member": "lib/net11.0/WebGpuComputeProvider.dll",
+      "packageSha256": "25be04f2fdf26800c62c2d7e1ccc0fc1e0df176612c2021ccb3ab75ff9010524",
+      "sha256": "f8bfdefe06f813424ba3b84b27152a84d81c829e0e4fdd0e36d40bec8a7de6a9"
+    }
+  ]
+}

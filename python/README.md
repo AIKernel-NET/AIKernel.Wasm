@@ -55,3 +55,5 @@ by .NET; a default runtime context has 64 KiB of linear memory.
 Build the development wheel as `0.1.3.dev3` from a staging copy. Before
 building a stable `0.1.3` wheel, refresh the DLLs from the stable package
 graph and repeat the installed-wheel tests. See [the release notes](../RELEASE_NOTES.md).
+
+When building from a Git checkout, the first build restores the managed assemblies from NuGet.org and verifies their SHA-256 hashes. To run tests directly from the checkout, run `python restore_managed.py` in this directory first. Published wheels and source distributions contain the assemblies.

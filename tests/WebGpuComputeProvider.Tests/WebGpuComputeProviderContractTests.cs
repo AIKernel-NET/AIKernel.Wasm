@@ -751,7 +751,9 @@ public sealed class WebGpuComputeProviderContractTests
         Assert.Contains("\"cli\"", json);
         Assert.Contains("\"defaultOperation\": \"compute.vector_add\"", json);
         Assert.Contains("\"command\": \"gpu\"", json);
-        Assert.Contains("\"version\": \"0.1.3\"", json);
+        using var manifest = JsonDocument.Parse(json);
+        Assert.Equal(typeof(WebGpuComputeCapabilityContracts).Assembly.GetName().Version!.ToString(3),
+            manifest.RootElement.GetProperty("version").GetString());
         Assert.Contains("\"gpu.hud.composite\"", json);
         Assert.Contains("\"gpu.aisthesis.raw-frame\"", json);
         Assert.Contains("\"gpu.spatial-reasoning\"", json);

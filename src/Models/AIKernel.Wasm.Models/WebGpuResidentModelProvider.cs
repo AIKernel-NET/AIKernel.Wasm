@@ -62,8 +62,22 @@ public sealed class WebGpuResidentModelProvider : WasmKernelProviderBase
         var buffers = new List<ComputeBuffer>();
         try
         {
+            var bindings = request.Bindings.OrderBy(binding => binding.Binding).ToArray();
+            var outputNames = new HashSet<string>(StringComparer.Ordinal);
+            for (var index = 0; index < bindings.Length; index++)
+            {
+                var binding = bindings[index];
+                if (binding.Binding != index || binding.ByteLength < 0 ||
+                    (binding.ReadBack && (string.IsNullOrWhiteSpace(binding.Name) || !outputNames.Add(binding.Name))))
+                {
+                    return Result<WebGpuResidentModelExecutionResult>.Ok(Failure(
+                        "WASM_MODEL_BINDING_INVALID",
+                        "Bindings require contiguous indices, nonnegative lengths and unique, nonempty output names."));
+                }
+            }
+
             await _computeProvider.InitializeAsync().ConfigureAwait(false);
-            foreach (var binding in request.Bindings.OrderBy(item => item.Binding).ThenBy(item => item.Name, StringComparer.Ordinal))
+            foreach (var binding in bindings)
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var size = Math.Max(binding.ByteLength, binding.Payload.Count);
@@ -80,9 +94,7 @@ public sealed class WebGpuResidentModelProvider : WasmKernelProviderBase
             await _computeProvider.ExecuteKernelAsync(kernel, buffers.ToArray()).ConfigureAwait(false);
 
             var outputs = new Dictionary<string, IReadOnlyList<byte>>(StringComparer.Ordinal);
-            foreach (var pair in request.Bindings
-                .OrderBy(item => item.Binding)
-                .ThenBy(item => item.Name, StringComparer.Ordinal)
+            foreach (var pair in bindings
                 .Zip(buffers, (binding, buffer) => new { binding, buffer })
                 .Where(item => item.binding.ReadBack))
             {
