@@ -2,8 +2,6 @@
 
 0.4.0のHud、Perception、Spatial、Modelsは.NET 11を対象とします。Hudは表示用データを返し、GPU合成はWebGpuComputeProviderが担当します。[各NuGetパッケージと登録例](https://aikernel.net/guides/0-4-0/#wasm)
 
-## 以前のリリース向けの資料
-
 プロセスと線形メモリの管理には `AIKernel.Wasm.Runtime.Abstractions.IWasmProcessRuntime` を使います。バイトコードの実行要求を受ける `AIKernel.Abstractions.Runtime.IWasmRuntime` は、組み込む実行エンジンが実装する契約です。
 
 [English README](README.md)
@@ -24,13 +22,11 @@ AIKernel.Providers に逆流させません。
 バイトコードを実行する場合は、ブラウザーなどの WebAssembly エンジンを組み込みます。
 信頼できないモジュールを受け入れるホストは、実行の隔離とインポートの許可範囲を設定してください。
 
-AIKernel には、公式 AIOS ディストリビューションである **AIKernel.Monolith** もあります。
-Monolith は 0.1.x 系の安定化後に、ランタイムモデル をより広い SDK と
-統合する標準 AIOS として開発が開始されています。
+Linux x64 向けの [AIKernel.Monolith 0.0.0 プレビュー](https://aikernel.net/guides/0-4-0/monolith/) は、aik CLI 0.4.0 で公式の署名付きカタログから導入できます。
 
 ## ブラウザーで重みをページ単位で読む
 
-`AIKernel.Wasm.WebGpuComputeProvider` 0.3.0.1 に `BrowserWeightMemory` が入ります。AIKernel SDK の依存バージョンは 0.3.0.1 です。アプリケーションで検証済みの重みファイルを OPFS のルートに保存し、専用 Worker の .NET WebAssembly から開きます。同梱の `runtime/browser/opfs-weight-memory.mjs` をアプリと同じオリジンで配信します。
+`AIKernel.Wasm.WebGpuComputeProvider` 0.4.0 に `BrowserWeightMemory` が入ります。AIKernel SDK の依存バージョンは 0.4.0 です。アプリケーションで検証済みの重みファイルを OPFS のルートに保存し、専用 Worker の .NET WebAssembly から開きます。同梱の `runtime/browser/opfs-weight-memory.mjs` をアプリと同じオリジンで配信します。
 
 ```csharp
 using var weights = await BrowserWeightMemory.OpenAsync(moduleUrl, "weights.bin",
@@ -50,7 +46,7 @@ weights.UploadPage(pageIndex, device, uploadBuffer);
 - `AIKernel.Wasm.Input`
 - `AIKernel.Wasm.WebGpuComputeProvider`
 
-NuGet の現行系列は 0.3.0.1 です。PyPI の aikernel-wasm は独立した版管理です。
+Python 3.10 以上では [aikernel-wasm 0.4.0](https://pypi.org/project/aikernel-wasm/0.4.0/) を使用します。
 
 ## クイックスタート
 
@@ -59,11 +55,11 @@ path は Windows / Linux で検証できます。実 browser WebGPU validation �
 manual check として扱います。
 
 ```bash
-dotnet add package AIKernel.Wasm.Runtime --version 0.3.0.1
-dotnet add package AIKernel.Wasm.Audio --version 0.3.0.1
-dotnet add package AIKernel.Wasm.Display --version 0.3.0.1
-dotnet add package AIKernel.Wasm.Input --version 0.3.0.1
-dotnet add package AIKernel.Wasm.WebGpuComputeProvider --version 0.3.0.1
+dotnet add package AIKernel.Wasm.Runtime --version 0.4.0
+dotnet add package AIKernel.Wasm.Audio --version 0.4.0
+dotnet add package AIKernel.Wasm.Display --version 0.4.0
+dotnet add package AIKernel.Wasm.Input --version 0.4.0
+dotnet add package AIKernel.Wasm.WebGpuComputeProvider --version 0.4.0
 ```
 
 process、memory、stdin、file system、event、audio、screenshot、save-state、
@@ -73,9 +69,7 @@ browser audio boundary、frame surface、virtual input boundary が必要な場�
 WebGPU compute boundary が必要な host だけ `AIKernel.Wasm.WebGpuComputeProvider`
 を追加します。
 
-`python/` の Python 関連資料は、この update line の同期 wrapper 資料です。
-0.1.3 の package metadata、provider descriptor、native verification hint を公開し、
-browser/WASM execution は .NET / WebGPU 境界に保持します。
+Python ラッパーはパッケージのメタデータと Provider 記述子を公開します。ブラウザーでの実行は .NET / WebGPU が担当します。
 
 ## Documentation
 

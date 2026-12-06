@@ -2,8 +2,6 @@
 
 The 0.4.0 Hud, Perception, Spatial and Models packages target .NET 11. Hud produces overlay data and WebGpuComputeProvider handles GPU composition. [Packages and registration examples](https://aikernel.net/en/guides/0-4-0/#wasm)
 
-## Earlier release documentation
-
 [日本語 README](README-ja.md)
 
 AIKernel.Wasm isolates browser/WebAssembly runtime services and WebGPU
@@ -22,14 +20,11 @@ Use `AIKernel.Wasm.Runtime.Abstractions.IWasmProcessRuntime` to manage process s
 For bytecode execution, configure a browser or another WebAssembly engine.
 The embedding host must enforce isolation and restrict imports before loading untrusted modules.
 
-AIKernel also provides an official AIOS distribution, codenamed
-**AIKernel.Monolith**. Monolith has begun development as the standard AIOS that
-will integrate the runtime model with the broader SDK after the 0.1.x
-line stabilizes.
+Install the [AIKernel.Monolith 0.0.0 preview for Linux x64](https://aikernel.net/en/guides/0-4-0/monolith/) from the official signed catalog using aik CLI 0.4.0.
 
 ## Browser weight paging
 
-`AIKernel.Wasm.WebGpuComputeProvider` 0.3.0.1 includes `BrowserWeightMemory` and depends on the AIKernel 0.3.0.1 SDK. Save a verified immutable weight file at the origin's OPFS root and open it from .NET WebAssembly in a dedicated worker. Serve the packaged `runtime/browser/opfs-weight-memory.mjs` asset at the application's origin.
+`AIKernel.Wasm.WebGpuComputeProvider` 0.4.0 includes `BrowserWeightMemory` and depends on the AIKernel 0.4.0 SDK. Save a verified immutable weight file at the origin's OPFS root and open it from .NET WebAssembly in a dedicated worker. Serve the packaged `runtime/browser/opfs-weight-memory.mjs` asset at the application's origin.
 
 ```csharp
 using var weights = await BrowserWeightMemory.OpenAsync(moduleUrl, "weights.bin",
@@ -49,7 +44,7 @@ Build the smoke test with `dotnet build tests/browser/WeightMemorySmoke -c Relea
 - `AIKernel.Wasm.Input`
 - `AIKernel.Wasm.WebGpuComputeProvider`
 
-The current NuGet series is 0.3.0.1. The aikernel-wasm Python wrapper has its own package version.
+For Python 3.10 or later, install [aikernel-wasm 0.4.0](https://pypi.org/project/aikernel-wasm/0.4.0/).
 
 ## Quick Start
 
@@ -58,11 +53,11 @@ paths work on Windows and Linux; real browser WebGPU validation remains a
 separate manual check.
 
 ```bash
-dotnet add package AIKernel.Wasm.Runtime --version 0.3.0.1
-dotnet add package AIKernel.Wasm.Audio --version 0.3.0.1
-dotnet add package AIKernel.Wasm.Display --version 0.3.0.1
-dotnet add package AIKernel.Wasm.Input --version 0.3.0.1
-dotnet add package AIKernel.Wasm.WebGpuComputeProvider --version 0.3.0.1
+dotnet add package AIKernel.Wasm.Runtime --version 0.4.0
+dotnet add package AIKernel.Wasm.Audio --version 0.4.0
+dotnet add package AIKernel.Wasm.Display --version 0.4.0
+dotnet add package AIKernel.Wasm.Input --version 0.4.0
+dotnet add package AIKernel.Wasm.WebGpuComputeProvider --version 0.4.0
 ```
 
 Use `AIKernel.Wasm.Runtime` for process, memory, stdin, file system, event,
@@ -72,9 +67,7 @@ browser audio boundary, frame surfaces, or virtual input boundary. Add
 `AIKernel.Wasm.WebGpuComputeProvider` only when the host needs the WebGPU compute
 boundary.
 
-Python materials in `python/` are synchronized wrapper materials for this
-update line. They expose package metadata, provider descriptors, and native
-verification hints for 0.1.3 without re-implementing browser/WASM execution.
+The Python wrapper exposes package metadata and provider descriptors. Browser execution uses .NET and WebGPU.
 
 ## Documentation
 
