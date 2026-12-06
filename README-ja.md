@@ -1,6 +1,8 @@
 # AIKernel.Wasm
 
-公開済みのRuntime、Audio、Display、Input、WebGPU Computeは `0.3.0.1` です。
+0.4.0のHud、Perception、Spatial、Modelsは.NET 11を対象とします。Hudは表示用データを返し、GPU合成はWebGpuComputeProviderが担当します。[各NuGetパッケージと登録例](https://aikernel.net/guides/0-4-0/#wasm)
+
+## 以前のリリース向けの資料
 
 プロセスと線形メモリの管理には `AIKernel.Wasm.Runtime.Abstractions.IWasmProcessRuntime` を使います。バイトコードの実行要求を受ける `AIKernel.Abstractions.Runtime.IWasmRuntime` は、組み込む実行エンジンが実装する契約です。
 

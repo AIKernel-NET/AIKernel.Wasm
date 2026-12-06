@@ -1,6 +1,8 @@
 # AIKernel.Wasm
 
-The published runtime, audio, display, input, and WebGPU compute packages are `0.3.0.1`.
+The 0.4.0 Hud, Perception, Spatial and Models packages target .NET 11. Hud produces overlay data and WebGpuComputeProvider handles GPU composition. [Packages and registration examples](https://aikernel.net/en/guides/0-4-0/#wasm)
+
+## Earlier release documentation
 
 [日本語 README](README-ja.md)
 
